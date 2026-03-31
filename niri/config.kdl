@@ -65,10 +65,10 @@ layout {
     center-focused-column "never"
 
     preset-column-widths {
-        proportion 0.33333
+        proportion 0.3333
         proportion 0.5
-        proportion 0.7
-        proportion 0.66667
+        proportion 0.7777
+        proportion 1.0
     }
 
     // You can also customize the heights that "switch-preset-window-height" (Mod+Shift+R) toggles between.
@@ -156,6 +156,14 @@ window-rule {
     open-on-workspace "game"
     open-floating true
 }
+
+window-rule {
+    // match app-id="^$" add stuff
+    match title="^Kdenlive$"
+    open-on-workspace "dev"
+    open-floating true
+}
+
 
 window-rule {
     match app-id="^spotify|vesktop$" 

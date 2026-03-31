@@ -4,10 +4,26 @@
     "height": 30,
     "spacing": 1,
     "margin": 0,
-    "modules-left": ["custom/lbracket", "niri/workspaces", "custom/rbracket"],
-    "modules-center": ["clock"],
-    "modules-right": ["tray", "custom/lbracket", "pulseaudio", "backlight", "network", "cpu", "memory", "temperature", "battery", "custom/rbracket" ],
-
+    "modules-left": [
+        "custom/lbracket",
+        "niri/workspaces",
+        "custom/rbracket"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "tray",
+        "custom/lbracket",
+        "pulseaudio",
+        "backlight",
+        "network",
+        "cpu",
+        "memory",
+        "temperature",
+        "battery",
+        "custom/rbracket"
+    ],
     "niri/workspaces": {
         "on-click": "activate",
         "disable-scroll": true,
@@ -18,36 +34,31 @@
             "2": [],
             "3": [],
             "4": [],
-            "5": [],
-        },
+            "5": []
+        }
     },
-
     "clock": {
         "format": "[ <span text_transform=\"lowercase\">{:%H:%M %A, %b %d}</span> ]",
-        "tooltip": false,
+        "tooltip": false
     },
-
     "cpu": {
         "format": "cpu: {usage}%",
         "tooltip": false,
         "interval": 1,
         "on-click": "alacritty -e btop"
     },
-
     "memory": {
         "format": "ram: {}%",
         "tooltip": false,
         "interval": 1,
         "on-click": "kitty -e htop"
     },
-
     "temperature": {
         "critical-threshold": 80,
         "format": "tem: {temperatureC}°C",
         "tooltip": false,
         "on-click": "alacritty -e s-tui"
     },
-
     "battery": {
         "states": {
             "good": 95,
@@ -55,17 +66,15 @@
             "critical": 15
         },
         "format": "bat: {capacity}%",
-        "tooltip": false,
+        "tooltip": false
     },
-
     "network": {
         "format-wifi": "wif: {signalStrength}%",
         "format-ethernet": "eth: {ifname}",
         "format-disconnected": "wif: {signalStrength}%",
         "on-click": "alacritty -e nmtui",
-        "tooltip": false,
+        "tooltip": false
     },
-
     "pulseaudio": {
         "format": "vol: {volume}%",
         "format-muted": "<span strikethrough=\"true\">vol: {volume}%</span>",
@@ -73,29 +82,25 @@
         "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
         "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +2%",
         "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -2%",
-        "tooltip": false,
+        "tooltip": false
     },
-
     "backlight": {
         "format": "bri: {percent}%",
         "on-scroll-up": "brightnessctl set +5%",
         "on-scroll-down": "brightnessctl set 5%-",
-        "tooltip": false,
+        "tooltip": false
     },
-
     "tray": {
         "icon-size": 18,
         "spacing": 5,
-        "tooltip": false,
+        "tooltip": false
     },
-
     "custom/lbracket": {
         "format": "[",
-        "tooltip": false,
+        "tooltip": false
     },
-
     "custom/rbracket": {
         "format": "]",
-        "tooltip": false,
-    },
+        "tooltip": false
+    }
 }
