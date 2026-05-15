@@ -1,4 +1,4 @@
-vim.lsp.enable({ 'bashls', 'clangd', 'cssls', 'dartls', 'docker-language-server', 'html', 'javascript', 'jsonls', 'lua_ls', 'marksman', 'tailwindcss', 'ts_ls' })
+vim.lsp.enable({ 'bashls', 'clangd', 'cssls', 'jsonls', 'lua_ls', 'pyright', 'tailwindcss', 'ts_ls', 'yamlls' })
 
 vim.lsp.config('clangd', {
     cmd = {
@@ -7,12 +7,5 @@ vim.lsp.config('clangd', {
         "--cross-file-rename",
         "--fallback-style=webkit",
         "--log=verbose",
-    },
-})
-
-vim.lsp.config('dartls', {
-    cmd = {
-        "dart",
-        "language-server",
     },
 })
