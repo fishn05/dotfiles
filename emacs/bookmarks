@@ -1,0 +1,23 @@
+;;;; Emacs Bookmark Format Version 1;;;; -*- coding: utf-8-emacs; mode: lisp-data -*-
+;;; This format is meant to be slightly human-readable;
+;;; nevertheless, you probably don't want to edit it.
+;;; -*- End Of Bookmark File Format Version Stamp -*-
+(("inbox.org"
+ (filename . "~/org/inbox.org")
+ (front-context-string . "#+title: inbox\n#")
+ (rear-context-string)
+ (position . 1)
+ (last-modified 27092 60450 971343 603000))
+("tasks"
+ (filename . "~/org/tasks.org")
+ (front-context-string . "#+title: tasks\n#")
+ (rear-context-string)
+ (position . 1)
+ (last-modified 27089 28497 524006 696000))
+("org-capture-last-stored"
+ (filename . "~/org/journal/2026-05-15.org")
+ (front-context-string . "* 08:34 PM: Syst")
+ (rear-context-string . "tle: 2026-05-15\n")
+ (position . 88)
+ (last-modified 27143 5060 906130 84000))
+)

@@ -6,7 +6,7 @@
     "margin": 0,
     "modules-left": [
         "custom/lbracket",
-        "niri/workspaces",
+        "sway/workspaces",
         "custom/rbracket"
     ],
     "modules-center": [
@@ -24,17 +24,15 @@
         "battery",
         "custom/rbracket"
     ],
-    "niri/workspaces": {
+    "sway/workspaces": {
         "on-click": "activate",
         "disable-scroll": true,
         "all-outputs": true,
-        "format": "{index}",
+        "format": "{name}",
         "persistent-workspaces": {
             "1": [],
             "2": [],
-            "3": [],
-            "4": [],
-            "5": []
+            "3": []
         }
     },
     "clock": {
@@ -45,19 +43,19 @@
         "format": "cpu: {usage}%",
         "tooltip": false,
         "interval": 1,
-        "on-click": "alacritty -e btop"
+        "on-click": "kitty -e btop"
     },
     "memory": {
         "format": "ram: {}%",
         "tooltip": false,
         "interval": 1,
-        "on-click": "kitty -e htop"
+        "on-click": "kitty -e btop"
     },
     "temperature": {
         "critical-threshold": 80,
         "format": "tem: {temperatureC}°C",
         "tooltip": false,
-        "on-click": "alacritty -e s-tui"
+        "on-click": "kitty -e s-tui"
     },
     "battery": {
         "states": {
@@ -69,10 +67,11 @@
         "tooltip": false
     },
     "network": {
+        "interface": "wlp2s0",
         "format-wifi": "wif: {signalStrength}%",
         "format-ethernet": "eth: {ifname}",
         "format-disconnected": "wif: {signalStrength}%",
-        "on-click": "alacritty -e nmtui",
+        "on-click": "kitty -e nmtui",
         "tooltip": false
     },
     "pulseaudio": {

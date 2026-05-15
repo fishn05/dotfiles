@@ -2,9 +2,11 @@
 (set-face-attribute 'default nil :family "Hack Nerd Font" :height 200)
 
 (setq-default mode-line-format nil)
-(setq package-enable-at-startup nil)
-(setq inhibit-startup-message t)
-(setq visible-bell nil)
+
+(setq package-enable-at-startup nil
+      inhibit-startup-message t
+      visible-bell nil
+      ring-bell-function 'ignore)
 
 (add-to-list 'default-frame-alist '(height . 30))
 (add-to-list 'default-frame-alist '(width . 100)) 
