@@ -116,7 +116,6 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
-spawn-at-startup "swww-daemon"
 spawn-sh-at-startup "kitty --title kitty-scratch"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
@@ -147,14 +146,8 @@ workspace "game"
 workspace "scratch"
 
 window-rule {
-    match app-id="^zen|figma-linux$"
+    match app-id="^firefox|figma-linux$"
     open-on-workspace "web"
-}
-
-window-rule {
-    match app-id="^moe.launcher.an-anime-game-launcher|steam$"
-    open-on-workspace "game"
-    open-floating true
 }
 
 window-rule {
@@ -166,7 +159,7 @@ window-rule {
 
 
 window-rule {
-    match app-id="^spotify|vesktop$" 
+    match app-id="^spotify|discord$" 
     match title="^kitty-scratch$" // breaks if they're not separated for some reason
     open-on-workspace "scratch"
     open-floating true
@@ -197,13 +190,13 @@ window-rule {
 
 // floating
 window-rule {
-    match app-id="^zen$" title="^Picture-in-Picture$"
+    match app-id="^firefox$" title="^Picture-in-Picture$"
     open-floating true
 }
 
 // maximized
 window-rule {
-    match app-id="^zen|figma-linux|kitty$"
+    match app-id="^firefox|figma-linux|kitty$"
     open-maximized true
 }
 
@@ -237,7 +230,7 @@ binds {
     // Scratchpad
     Mod+Shift+Q { spawn-sh "nscratch -id Emacs -a"; }
     Mod+Shift+W { spawn-sh "nscratch -id spotify -a"; }
-    Mod+Shift+E { spawn-sh "nscratch -id vesktop -a"; }
+    Mod+Shift+E { spawn-sh "nscratch -id discord -a"; }
     Mod+Shift+Return { spawn-sh "nscratch -t kitty-scratch -a -s \"kitty --title kitty-scratch\""; }
 
     // scripts
@@ -252,7 +245,7 @@ binds {
     // general binds
     Mod+Return hotkey-overlay-title="spawn: kitty" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="spawn: rofi" { spawn-sh "rofi -show drun"; }
-    Mod+Shift+Grave hotkey-overlay-title="screenlock: hyprlock" { spawn "hyprlock"; }
+    // Mod+Shift+Grave hotkey-overlay-title="screenlock: hyprlock" { spawn "hyprlock"; }
 
     // f keys
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.5"; }

@@ -28,8 +28,5 @@ vim.keymap.set('n', 'x', '"_x')
 vim.keymap.set("n", "<leader>ch", ":nohl<CR>")
 
 -- center after search
-vim.keymap.set('n', 'n', 'nzzzv', opts)
-vim.keymap.set('n', 'N', 'Nzzzv', opts)
-
--- diagnostic
-vim.keymap.set('n', '<leader>d', function() vim.diagnostic.open_float() end, opts)
+vim.keymap.set('n', 'n', 'nzzzv')
+vim.keymap.set('n', 'N', 'Nzzzv')
