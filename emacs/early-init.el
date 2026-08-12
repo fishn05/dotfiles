@@ -1,5 +1,5 @@
 ;; -*- lexical-binding: t; -*-
-(set-face-attribute 'default nil :family "Hack Nerd Font" :height 200)
+(set-face-attribute 'default nil :family "Iosevka Nerd Font" :height 200)
 
 (setq-default mode-line-format nil)
 
@@ -9,7 +9,7 @@
       ring-bell-function 'ignore)
 
 (add-to-list 'default-frame-alist '(height . 30))
-(add-to-list 'default-frame-alist '(width . 100)) 
+(add-to-list 'default-frame-alist '(width . 100))
 (add-to-list 'default-frame-alist '(undecorated . t))
 
 (scroll-bar-mode -1)

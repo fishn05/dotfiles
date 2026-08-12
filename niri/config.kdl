@@ -45,6 +45,14 @@ input {
     // focus-follows-mouse max-scroll-amount="0%"
 }
 
+cursor {
+    xcursor-theme "macOS-White"
+    xcursor-size 28
+
+    hide-when-typing
+    hide-after-inactive-ms 1000
+}
+
 // You can configure outputs by their name, which you can find
 // by running `niri msg outputs` while inside a niri instance.
 // The built-in laptop monitor is usually called "eDP-1".
@@ -65,9 +73,7 @@ layout {
     center-focused-column "never"
 
     preset-column-widths {
-        proportion 0.3333
         proportion 0.5
-        proportion 0.7777
         proportion 1.0
     }
 
@@ -114,9 +120,20 @@ layout {
     background-color "transparent"
 }
 
+recent-windows {
+    open-delay-ms 0
+}
+
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
+spawn-at-startup "gentoo-pipewire-launcher"
+spawn-at-startup "swayidle" "-w" \
+    "timeout" "601" "niri msg action power-off-monitors" \
+    "timeout" "600" "swaylock -f" \
+    "before-sleep" "swaylock -f"
+spawn-sh-at-startup "swaybg -i ~/Pictures/wallpapers/flowers.png -m fill"
 spawn-sh-at-startup "kitty --title kitty-scratch"
+spawn-sh-at-startup "emacs"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -157,9 +174,14 @@ window-rule {
     open-floating true
 }
 
+window-rule {
+    match app-id="^BoltLauncher$"
+    open-on-workspace "game"
+    open-floating true
+}
 
 window-rule {
-    match app-id="^spotify|discord$" 
+    match app-id="^vesktop$" 
     match title="^kitty-scratch$" // breaks if they're not separated for some reason
     open-on-workspace "scratch"
     open-floating true
@@ -182,7 +204,13 @@ window-rule {
 }
 
 window-rule {
+    match app-id="^imv$"
+    open-floating true
+}
+
+window-rule {
     match title="^btop-float$"
+    match app-id="^thunar$"
     open-floating true
     default-column-width { proportion 0.80; }
     default-window-height { fixed 1000; }
@@ -228,15 +256,14 @@ binds {
     // `niri msg action do-something`.
 
     // Scratchpad
-    Mod+Shift+Q { spawn-sh "nscratch -id Emacs -a"; }
-    Mod+Shift+W { spawn-sh "nscratch -id spotify -a"; }
-    Mod+Shift+E { spawn-sh "nscratch -id discord -a"; }
+    Mod+S { spawn-sh "nscratch -id Emacs -a"; }
+    Mod+Z { spawn-sh "nscratch -id vesktop -a"; }
     Mod+Shift+Return { spawn-sh "nscratch -t kitty-scratch -a -s \"kitty --title kitty-scratch\""; }
+    Mod+A { spawn-sh "nscratch -t kitty-scratch -a -s \"kitty --title kitty-scratch\""; }
 
     // scripts
-    Mod+W { spawn-sh "~/scripts/wallpaper.sh"; }
-    Mod+E { spawn-sh "~/scripts/power.sh"; }
-    Mod+S { spawn-sh "~/scripts/syscontrols.sh"; }
+    Mod+Shift+Grave { spawn-sh "~/scripts/power.sh"; }
+    Mod+Grave { spawn-sh "~/scripts/syscontrols.sh"; }
 
     // Mod-Shift-/, which is usually the same as Mod-?,
     // shows a list of important hotkeys.
@@ -264,7 +291,7 @@ binds {
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
     // or do a four-finger swipe up on a touchpad.
-    Mod+A repeat=false { toggle-overview; }
+    // Mod+A repeat=false { toggle-overview; }
     Mod+O repeat=false { toggle-overview; }
 
     Mod+Q repeat=false { close-window; }
@@ -312,18 +339,17 @@ binds {
     Mod+8 { focus-workspace 8; }
     Mod+9 { focus-workspace 9; }
 
-    Mod+Ctrl+1 { move-column-to-workspace 1; }
-    Mod+Ctrl+2 { move-column-to-workspace 2; }
-    Mod+Ctrl+3 { move-column-to-workspace 3; }
-    Mod+Ctrl+4 { move-column-to-workspace 4; }
-    Mod+Ctrl+5 { move-column-to-workspace 5; }
-    Mod+Ctrl+6 { move-column-to-workspace 6; }
-    Mod+Ctrl+7 { move-column-to-workspace 7; }
-    Mod+Ctrl+8 { move-column-to-workspace 8; }
-    Mod+Ctrl+9 { move-column-to-workspace 9; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
 
     Mod+R { switch-preset-column-width; }
-    Mod+Shift+R { switch-preset-window-height; }
 
     Mod+F { maximize-column; }
     Mod+Shift+F { fullscreen-window; }
@@ -337,8 +363,8 @@ binds {
     Mod+Shift+Equal { set-window-height "+10%"; }
 
     // Move the focused window between the floating and the tiling layout.
-    Mod+Z { toggle-window-floating; }
-    Mod+Shift+Z { switch-focus-between-floating-and-tiling; }
+    Mod+Space { toggle-window-floating; }
+    Mod+Shift+Space { switch-focus-between-floating-and-tiling; }
 
     // Actions to switch layouts.
     // Note: if you uncomment these, make sure you do NOT have
@@ -348,9 +374,8 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
-    Print { screenshot; }
+    Print { screenshot-screen; }
     Mod+Shift+S { screenshot; }
-    Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
     // Applications such as remote-desktop clients and software KVM switches may

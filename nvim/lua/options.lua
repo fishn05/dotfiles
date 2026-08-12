@@ -1,6 +1,6 @@
 vim.o.termguicolors = true
 
-vim.o.winborder = "rounded"
+vim.o.winborder = "single"
 
 vim.o.smarttab = true
 vim.o.autoindent = true

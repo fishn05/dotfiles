@@ -14,7 +14,7 @@ vim.pack.add({
 	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
 	"https://github.com/neovim/nvim-lspconfig",
 	"https://github.com/stevearc/conform.nvim",
-	"https://github.com/vague-theme/vague.nvim",
+    "https://github.com/bluz71/vim-moonfly-colors",
 })
 
 require("blink.cmp").setup({
@@ -22,6 +22,7 @@ require("blink.cmp").setup({
 		implementation = "lua",
 	},
 })
+
 require("conform").setup({
 	formatters_by_ft = {
 		["*"] = { "codespell" },
@@ -70,20 +71,17 @@ require("nvim-treesitter").install({
 	"typescript",
 	"yaml",
 })
-require("vague").setup({
-	colors = {
-		bg = "#101010",
-	},
-})
 
-vim.cmd("colorscheme vague")
+vim.o.pumborder = "single"
+vim.g.moonflyNormalPmenu = true
+vim.g.moonflyNormalFloat = true
+vim.cmd("colorscheme moonfly")
 vim.cmd(":hi statusline guibg=NONE")
 
 vim.g.user_emmet_leader_key = "<C-E>"
 
-vim.api.nvim_set_hl(0, "MiniPickNormal", { bg = "#101010" })
-vim.api.nvim_set_hl(0, "MiniPickBorder", { bg = bg, fg = "#444444" })
-
+-- vim.api.nvim_set_hl(0, "MiniPickNormal", { bg = "#101010" })
+-- vim.api.nvim_set_hl(0, "MiniPickBorder", { bg = bg, fg = "#444444" })
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "bash", "javascript", "json", "lua", "markdown", "typescript", "yaml" },
 	callback = function()

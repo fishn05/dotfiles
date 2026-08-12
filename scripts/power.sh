@@ -10,7 +10,7 @@ choice=$(echo -e $options | rofi -dmenu -i -p "Power")
 case "$choice" in
     Lock)     swaylock ;;
     Suspend)  loginctl suspend ;; 
-    Logout)   swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit' ;;
+    Logout)   niri msg action quit ;;
     Reboot)   loginctl reboot ;;
     Shutdown) loginctl poweroff ;;
 esac
