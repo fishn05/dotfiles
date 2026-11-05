@@ -1,4 +1,4 @@
-vim.lsp.enable({ 'bashls', 'clangd', 'cssls', 'jsonls', 'lua_ls', 'pyright', 'tailwindcss', 'ts_ls', 'yamlls' })
+vim.lsp.enable({ 'bashls', 'clangd', 'cssls', 'eslint', 'html', 'gopls', 'jsonls', 'lua_ls', 'pyright', 'ruff', 'tailwindcss', 'ts_ls', 'yamlls' })
 
 vim.lsp.config('clangd', {
     cmd = {
