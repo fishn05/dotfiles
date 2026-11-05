@@ -1,16 +1,13 @@
 #!/bin/bash
 
-# Options
 options="Shutdown\nReboot\nLock\nLogout\nSuspend"
 
-# Show Rofi menu
-choice=$(echo -e $options | rofi -dmenu -i -p "Power") 
+choice=$(echo -e "$options" | dmenu -i -p "power:" -fn 'Iosevka Nerd Font-11' -nb '#080808' -nf '#bdbdbd' -sb '#bdbdbd' -sf '#080808')
 
-# Act on choice
 case "$choice" in
-    Lock)     swaylock ;;
-    Suspend)  loginctl suspend ;; 
-    Logout)   niri msg action quit ;;
+    Lock)     /home/charles/.config/scripts/lock.sh ;;
+    Suspend)  loginctl suspend ;;
+    Logout)   i3-msg exit ;;
     Reboot)   loginctl reboot ;;
     Shutdown) loginctl poweroff ;;
 esac
