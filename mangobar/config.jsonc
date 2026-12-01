@@ -1,0 +1,126 @@
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 30,
+    "buffer-scale": 1,
+    "sys-interval": 2,
+
+    "modules-left": [
+        "custom/lbracket",
+        "workspaces",
+        "custom/rbracket",
+        "custom/spotify",
+        "custom/spotify-prev",
+        "custom/spotify-play",
+        "custom/spotify-next"
+    ],
+    "modules-center": [
+        "custom/clock"
+    ],
+    "modules-right": [
+        "tray",
+        "custom/lbracket",
+        "pulseaudio",
+        "backlight",
+        "network",
+        "cpu",
+        "memory",
+        "custom/temperature",
+        "battery",
+        "custom/rbracket"
+    ],
+
+    "workspaces": {
+        "on-click": "activate",
+        "pinned": [1, 2, 3],
+        "tag-names": ["1", "2", "3"]
+    },
+
+    // Spotify track label; the separate icon modules below provide controls.
+    "custom/spotify": {
+        "exec": "playerctl --player=spotify metadata --format '{{artist}} - {{title}}' 2>/dev/null || true",
+        "interval": 1,
+        "format": "spotify: {}",
+        // MangoBar measures max-length in pixels, not characters.
+        "max-length": 420,
+        "on-click": "playerctl --player=spotify play-pause",
+        "on-click-right": "playerctl --player=spotify next",
+        "on-click-middle": "playerctl --player=spotify previous"
+    },
+
+    "custom/spotify-prev": {
+        "format": "",
+        "on-click": "playerctl --player=spotify previous"
+    },
+    "custom/spotify-play": {
+        "exec": "if [ \"$(playerctl --player=spotify status 2>/dev/null)\" = Playing ]; then printf ''; else printf ''; fi",
+        "interval": 1,
+        "format": "{}",
+        "on-click": "playerctl --player=spotify play-pause"
+    },
+    "custom/spotify-next": {
+        "format": "",
+        "on-click": "playerctl --player=spotify next"
+    },
+
+    // Custom clock preserves Waybar's lowercase text without Pango markup.
+    "custom/clock": {
+        "exec": "date '+[ %H:%M %A, %b %d ]' | tr '[:upper:]' '[:lower:]'",
+        "interval": 1,
+        "format": "{}"
+    },
+    "cpu": {
+        "format": "cpu: {usage}%",
+        "warning-threshold": 85,
+        "interval": 1,
+        "on-click": "kitty -e btop"
+    },
+    "memory": {
+        "format": "ram: {}%",
+        "warning-threshold": 85,
+        "interval": 1,
+        "on-click": "kitty -e btop"
+    },
+    // MangoBar has no built-in temperature module. Use Waybar's default sensor.
+    "custom/temperature": {
+        "exec": "awk '{printf \"tem: %.0f°C\\n\", $1/1000}' /sys/class/thermal/thermal_zone0/temp",
+        "interval": 2,
+        "format": "{}",
+        "on-click": "kitty -e s-tui"
+    },
+    "battery": {
+        "format": "bat: {percent}%",
+        "warning-threshold": 20
+    },
+    "network": {
+        // MangoBar selects the interface automatically (no interface option).
+        "format": "eth: {ifname}",
+        "format-wifi": "wif: {strength}%",
+        "format-ethernet": "eth: {ifname}",
+        "format-disconnected": "wif: 0%",
+        "on-click": "kitty -e nmtui"
+    },
+    "pulseaudio": {
+        "format": "vol: {volume}%",
+        "format-muted": "vol: muted",
+        "on-click": "pavucontrol",
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +2%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -2%"
+    },
+    "backlight": {
+        "format": "bri: {percent}%",
+        "on-scroll-up": "brightnessctl set +5%",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+    "tray": {
+        "icon-size": 18,
+        "spacing": 5
+    },
+    "custom/lbracket": {
+        "format": "["
+    },
+    "custom/rbracket": {
+        "format": "]"
+    }
+}

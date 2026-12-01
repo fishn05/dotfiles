@@ -1,0 +1,109 @@
+/* Minimal monochrome — matches the desktop's #101010 palette.
+ * Keep the stock layout, password masking, reveal control, and status messages.
+ */
+window {
+    background-color: #101010;
+    background-image: url("file:///home/charles/Pictures/wallpapers/math.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #cdcdcd;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+}
+
+#window-box {
+    padding: 24px;
+}
+
+/* Match both states so the clock does not jump when the form appears. */
+window #clock-label,
+window.focused:not(.hidden) #clock-label {
+    color: #eeeeee;
+    font-size: 80px;
+    font-weight: 300;
+}
+
+window #date-label,
+window.focused:not(.hidden) #date-label {
+    color: #858585;
+    font-size: 13px;
+    font-weight: normal;
+    margin-top: 4px;
+    margin-bottom: 30px;
+}
+
+#input-label {
+    color: #858585;
+    margin-right: 10px;
+}
+
+#input-field {
+    color: #eeeeee;
+    background-color: #181818;
+    background-image: none;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    box-shadow: none;
+    text-shadow: none;
+    caret-color: #cdcdcd;
+    padding: 10px 14px;
+    min-height: 22px;
+    transition: border-color 150ms ease;
+}
+
+#input-field:focus {
+    border-color: #858585;
+    box-shadow: none;
+}
+
+#input-field selection {
+    background-color: #cdcdcd;
+    color: #101010;
+}
+
+#input-field image {
+    color: #858585;
+}
+
+#unlock-button {
+    color: #cdcdcd;
+    background-color: #202020;
+    background-image: none;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    box-shadow: none;
+    text-shadow: none;
+    padding: 7px 16px;
+    margin-top: 10px;
+}
+
+#unlock-button:hover,
+#unlock-button:focus {
+    color: #eeeeee;
+    background-color: #2a2a2a;
+    border-color: #858585;
+}
+
+#unlock-button:active {
+    color: #101010;
+    background-color: #cdcdcd;
+}
+
+#warning-label {
+    color: #c6aa76;
+}
+
+#error-label {
+    color: #d8647e;
+}
+
+#message-box {
+    color: #a0a0a0;
+}
+
+#message-box label,
+#warning-label,
+#error-label {
+    font-size: 12px;
+}

@@ -1,0 +1,81 @@
+/* V6.cc-inspired styling using MangoBar's native CSS properties.
+ * Original modules, formats and actions remain in config.jsonc.
+ * MangoBar colors use #RRGGBBAA, not GTK's color syntax.
+ */
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #101010;
+    padding: 4px 4px;
+    margin: 0px;
+    border-radius: 0px;
+    min-width: 0px;
+}
+
+#bar {
+    background-color: #101010;
+    padding: 0px;
+    margin: 0px;
+}
+
+#tags {
+    color: #858585;
+    padding: 0px 12px;
+}
+
+#tags:hover {
+    color: #cdcdcd;
+    background-color: #1c1c1c;
+    padding: 0px 12px;
+}
+
+#tags.active {
+    color: #101010;
+    background-color: #cdcdcd;
+    padding: 0px 12px;
+}
+
+#tags.active:hover {
+    color: #101010;
+    background-color: #cdcdcd;
+    padding: 0px 12px;
+}
+
+#tags.urgent {
+    color: #d8647e;
+    padding: 0px 12px;
+}
+
+#custom-clock {
+    color: #cdcdcd;
+}
+
+#custom-spotify-prev, #custom-spotify-play, #custom-spotify-next {
+    color: #cdcdcd;
+    padding: 0px 6px;
+}
+
+#custom-lbracket, #custom-rbracket {
+    color: #ffffff;
+    padding: 0px 4px;
+}
+
+#volume, #brightness, #network, #cpu, #mem,
+#custom-temperature, #battery, #tray {
+    color: #ffffff;
+    padding: 0 8px 0 8px;
+}
+
+#volume.muted {
+    color: #858585;
+}
+
+#cpu.warning, #mem.warning, #battery.warning, #network.disconnected {
+    color: #d8647e;
+}
+
+#tray {
+    padding: 0px 7px;
+}

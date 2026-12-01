@@ -1,0 +1,29 @@
+require("mason").setup({
+	registries = {
+		"github:mason-org/mason-registry",
+		"github:Crashdummyy/mason-registry",
+	},
+})
+require("mason-tool-installer").setup({
+	ensure_installed = {
+		"bash-debug-adapter",
+		"bash-language-server",
+		"clangd",
+		"clang-format",
+		"css-lsp",
+		"eslint-lsp",
+		"gopls",
+		"html-lsp",
+		"js-debug-adapter",
+		"json-lsp",
+		"lua-language-server",
+		"prettier",
+		"pyright",
+		"ruff",
+		"shfmt",
+		"stylua",
+		"tailwindcss-language-server",
+		"typescript-language-server",
+		"yaml-language-server",
+	},
+})

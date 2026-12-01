@@ -1,6 +1,7 @@
 vim.o.termguicolors = true
 
 vim.o.winborder = "single"
+vim.o.pumborder = "single"
 
 vim.o.smarttab = true
 vim.o.autoindent = true
@@ -41,3 +42,8 @@ vim.opt.cmdheight = 0
 -- .opt has to be used for some reason
 vim.opt.path:append("**")
 vim.opt.wildignore:append({ "*/node_modules/*" })
+
+-- extras
+vim.diagnostic.config({
+	virtual_text = true,
+})

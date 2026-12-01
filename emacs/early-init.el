@@ -13,8 +13,11 @@
 (add-to-list 'default-frame-alist '(width . 100))
 (add-to-list 'default-frame-alist '(undecorated . t))
 
-(set-frame-parameter (selected-frame) 'alpha '(90 . 90))
-(add-to-list 'default-frame-alist '(alpha . (90 . 90)))
+(add-to-list 'default-frame-alist '(alpha-background . 92))
+(set-frame-parameter (selected-frame) 'alpha-background 92)
+   (add-to-list 'default-frame-alist
+ '(borders-respect-alpha-background . t))
+(set-frame-parameter nil 'borders-respect-alpha-background t)
 
 (scroll-bar-mode -1)
 (tool-bar-mode -1)
