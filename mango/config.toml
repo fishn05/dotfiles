@@ -307,6 +307,7 @@ tab_bar_decorate_focus_bg_color = "0xffffffff"
 
 "SUPER+a" = "toggle_named_scratchpad,none,kitty-scratch,kitty -T kitty-scratch"
 "SUPER+w" = "toggle_named_scratchpad,Spotify,none,spotify"
+"SUPER+e" = "toggle_named_scratchpad,discord,none,discord"
 
 [mousebind.default]
 
@@ -389,6 +390,11 @@ animation_type_open = "fade"
 # window rules
 
 [[rule.window_rule]]
+app_id = "^(flameshot|org[.]flameshot[.]Flameshot)$"
+animation_type_open = "fade"
+animation_type_close = "fade"
+
+[[rule.window_rule]]
 is_named_scratchpad = 1
 width = 1200
 height = 800
@@ -399,3 +405,9 @@ is_named_scratchpad = 2
 width = 1400
 height = 1000
 app_id = "^Spotify$"
+
+[[rule.window_rule]]
+is_named_scratchpad = 3
+width = 1400
+height = 1000
+app_id = "^discord$"
